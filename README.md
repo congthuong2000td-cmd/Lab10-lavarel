@@ -1,104 +1,66 @@
-# SHOP LARAVEL – MÃ NGUỒN THỰC HÀNH
+<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
-Gói mã nguồn triển khai các nội dung trong tài liệu Bài 1–8:
-- Giao diện trang chủ và layout frontend.
-- Đăng nhập/đăng xuất quản trị.
-- Quản lý danh mục sản phẩm: thêm, liệt kê, sửa, xóa, ẩn/hiện.
-- Quản lý thương hiệu: thêm, liệt kê, sửa, xóa, ẩn/hiện.
-- Hiển thị danh mục và thương hiệu đang hoạt động ở trang chủ.
+<p align="center">
+<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+</p>
 
-## Lưu ý quan trọng
-Đây là **gói mã nguồn để chép vào một dự án Laravel**, không bao gồm thư mục `vendor` của Laravel. Các tài liệu PDF cung cấp mã Blade, controller, route và cấu trúc bảng, nhưng không đính kèm template HTML/CSS gốc (E-Shopper/Visitors); gói này dùng giao diện CSS tự viết, gọn nhẹ, để chạy được ngay sau khi cài Laravel.
+## About Laravel
 
-Mã nguồn viết theo Laravel 10. Dùng MySQL/MariaDB. Nếu bạn đang có dự án Laravel cũ theo bài giảng, hãy sao lưu trước khi chép đè `routes/web.php` hoặc các file trùng tên.
+Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
 
-## 1. Tạo dự án Laravel
-Mở Terminal/CMD tại thư mục muốn lưu dự án:
+- [Simple, fast routing engine](https://laravel.com/docs/routing).
+- [Powerful dependency injection container](https://laravel.com/docs/container).
+- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
+- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
+- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
+- [Robust background job processing](https://laravel.com/docs/queues).
+- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
 
-```bash
-composer create-project laravel/laravel shoplaravel "^10.0"
-```
+Laravel is accessible, powerful, and provides tools required for large, robust applications.
 
-Chép toàn bộ nội dung trong thư mục `laravel_shop_source` vào thư mục `shoplaravel` vừa tạo, giữ nguyên cấu trúc thư mục và cho phép ghi đè khi được hỏi.
+## Learning Laravel
 
-## 2. Tạo database
-Tạo database tên `laravel` trong phpMyAdmin. Mở file `.env` của dự án và sửa:
+Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
 
-```env
-DB_CONNECTION=mysql
-DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_DATABASE=laravel
-DB_USERNAME=root
-DB_PASSWORD=
-```
+You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
 
-## 3. Đăng ký middleware quản trị
-Mở `app/Http/Kernel.php`, tìm mảng `$middlewareAliases` và thêm alias sau (nếu chưa có):
+If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 2000 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
 
-```php
-'admin.auth' => \\App\\Http\\Middleware\\AdminAuth::class,
-```
+## Laravel Sponsors
 
-File gợi ý nằm tại `app/Http/Kernel.php.fragment.txt`.
+We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell).
 
-## 4. Chạy migration và tạo tài khoản quản trị
-```bash
-php artisan key:generate
-php artisan migrate
-php artisan db:seed --class=AdminSeeder
-```
+### Premium Partners
 
-Tài khoản quản trị mẫu do Seeder tạo:
-- Email: `admin@example.com`
-- Mật khẩu: `password123`
+- **[Vehikl](https://vehikl.com/)**
+- **[Tighten Co.](https://tighten.co)**
+- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
+- **[64 Robots](https://64robots.com)**
+- **[Cubet Techno Labs](https://cubettech.com)**
+- **[Cyber-Duck](https://cyber-duck.co.uk)**
+- **[Many](https://www.many.co.uk)**
+- **[Webdock, Fast VPS Hosting](https://www.webdock.io/en)**
+- **[DevSquad](https://devsquad.com)**
+- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
+- **[OP.GG](https://op.gg)**
+- **[WebReinvent](https://webreinvent.com/?utm_source=laravel&utm_medium=github&utm_campaign=patreon-sponsors)**
+- **[Lendio](https://lendio.com)**
 
-Hãy đổi mật khẩu sau khi đăng nhập lần đầu. Tài khoản này chỉ phục vụ chạy thử ở máy cá nhân.
+## Contributing
 
-## 5. Chạy website
-```bash
-php artisan serve
-```
-Mở:
-- Trang chủ: http://127.0.0.1:8000
-- Đăng nhập quản trị: http://127.0.0.1:8000/admin
-- Dashboard: http://127.0.0.1:8000/dashboard
+Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
 
-## 6. Cấu trúc chính
-```text
-app/
-  Http/Controllers/
-    AdminController.php
-    CategoryProductController.php
-    BrandProductController.php
-    HomeController.php
-  Models/
-    Admin.php
-    CategoryProduct.php
-    Brand.php
-database/
-  migrations/
-  seeders/AdminSeeder.php
-resources/views/
-  layouts/
-  elements/
-  pages/
-  admin/
-routes/web.php
-public/css/shop.css
-```
+## Code of Conduct
 
-## 7. Ghi chú về bảng dữ liệu
-Tên bảng/cột chính được giữ theo bài giảng:
-- `tbl_admin`: `admin_id`, `admin_email`, `admin_password`, `admin_name`, `admin_phone`.
-- `tbl_category_product`: `category_id`, `category_product_keywords`, `category_name`, `slug_category_product`, `category_desc`, `category_status`.
-- `tbl_brand`: `brand_id`, `brand_name`, `brand_slug`, `brand_desc`, `brand_status`.
+In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
 
-Mật khẩu quản trị được lưu dạng hash, không lưu mật khẩu thô. Các thao tác thêm/sửa/xóa dùng POST/DELETE và CSRF token. Các route thay đổi trạng thái dùng POST để an toàn hơn so với ví dụ GET trong tài liệu.
+## Security Vulnerabilities
 
-## Nếu bạn đã có dự án Laravel
-Không chạy `composer create-project` lần nữa. Chỉ chép các thư mục `app`, `database`, `resources`, `routes`, `public` vào dự án hiện tại; kiểm tra các file bị trùng trước khi ghi đè. Sau đó chạy:
-```bash
-php artisan migrate
-php artisan db:seed --class=AdminSeeder
-```
+If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+
+## License
+
+The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
