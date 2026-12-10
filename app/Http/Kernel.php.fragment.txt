@@ -1,0 +1,7 @@
+Đăng ký middleware alias trong app/Http/Kernel.php (Laravel 10):
+protected $middlewareAliases = [
+    // các alias có sẵn...
+    'admin.auth' => \App\Http\Middleware\AdminAuth::class,
+];
+
+Nếu dự án của bạn đã có mảng $middlewareAliases, chỉ thêm dòng admin.auth vào mảng đó.
