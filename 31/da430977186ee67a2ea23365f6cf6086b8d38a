@@ -1,0 +1,72 @@
+README.md
+  h_3f85997aecc135 1-104
+app/Http/Controllers/AdminController.php
+  h_3f85997aecc135 1-57
+app/Http/Controllers/BrandProductController.php
+  h_3f85997aecc135 1-86
+app/Http/Controllers/CategoryProductController.php
+  h_3f85997aecc135 1-89
+app/Http/Controllers/HomeController.php
+  h_3f85997aecc135 1-47
+app/Http/Kernel.php.fragment.txt
+  h_3f85997aecc135 1-7
+app/Http/Middleware/AdminAuth.php
+  h_3f85997aecc135 1-19
+app/Models/Admin.php
+  h_3f85997aecc135 1-13
+app/Models/Brand.php
+  h_3f85997aecc135 1-12
+app/Models/CategoryProduct.php
+  h_3f85997aecc135 1-15
+database/migrations/2026_12_09_000001_create_tbl_admin_table.php
+  h_3f85997aecc135 1-24
+database/migrations/2026_12_09_000002_create_tbl_category_product_table.php
+  h_3f85997aecc135 1-25
+database/migrations/2026_12_09_000003_create_tbl_brand_table.php
+  h_3f85997aecc135 1-24
+database/seeders/AdminSeeder.php
+  h_3f85997aecc135 1-22
+database/shoplaravel.sql
+  h_3f85997aecc135 1-36
+public/css/shop.css
+  h_3f85997aecc135 1-2
+resources/views/admin/brands/form.blade.php
+  h_3f85997aecc135 1-23
+resources/views/admin/brands/index.blade.php
+  h_3f85997aecc135 1-19
+resources/views/admin/categories/form.blade.php
+  h_3f85997aecc135 1-25
+resources/views/admin/categories/index.blade.php
+  h_3f85997aecc135 1-19
+resources/views/admin/dashboard.blade.php
+  h_3f85997aecc135 1-9
+resources/views/admin/layout.blade.php
+  h_3f85997aecc135 1-40
+resources/views/admin/login.blade.php
+  h_3f85997aecc135 1-24
+resources/views/elements/footer.blade.php
+  h_3f85997aecc135 1-3
+resources/views/elements/sidebar.blade.php
+  h_3f85997aecc135 1-22
+resources/views/elements/top.blade.php
+  h_3f85997aecc135 1-9
+resources/views/layouts/app.blade.php
+  h_3f85997aecc135 1-16
+resources/views/pages/home.blade.php
+  h_3f85997aecc135 1-37
+resources/views/pages/listing.blade.php
+  h_3f85997aecc135 1-14
+routes/web.php
+  h_3f85997aecc135 1-41
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "31da430977186ee67a2ea23365f6cf6086b8d38a",
+  "prompts": {},
+  "humans": {
+    "h_3f85997aecc135": {
+      "author": "congthuong2000td-cmd <congthuong2000td@gmail.com>"
+    }
+  }
+}
